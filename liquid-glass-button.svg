@@ -1,167 +1,207 @@
-<svg width="850" height="525" viewBox="0 0 850 525" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+<svg id="still" width="850" height="525" viewBox="0 0 850 525" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
   <title id="title">hyuan.io</title>
   <defs>
     <style>
-      @keyframes drift {
-        from { transform: translateX(0); }
-        to { transform: translateX(-200px); }
+      svg {
+        --canvas-top: #fbf5eb;
+        --canvas-middle: #f1dfd2;
+        --canvas-bottom: #e4d2be;
+        --light: #fffdf7;
+        --clay: #d6876d;
+        --haze: #d5c4d3;
+        --far-fold: #fff5e6;
+        --near-fold: #edcbb5;
+        --fore-fold: #cfae98;
+        --glass: #fff4eb;
+        --edge: #ad7665;
+        --shadow: #765044;
+        --ink: #2d221e;
       }
-      @keyframes lift {
-        0%,100% { transform: translateY(0); }
-        50% { transform: translateY(-4px); }
+
+      @media (prefers-color-scheme: dark) {
+        svg {
+          --canvas-top: #262332;
+          --canvas-middle: #352830;
+          --canvas-bottom: #1c1924;
+          --light: #ffe6d4;
+          --clay: #b36852;
+          --haze: #777da4;
+          --far-fold: #956d72;
+          --near-fold: #936956;
+          --fore-fold: #1a1824;
+          --glass: #6e535b;
+          --edge: #b98c9b;
+          --shadow: #110d16;
+          --ink: #fff4ec;
+        }
       }
-      @keyframes breathe {
-        0%,100% { opacity: .5; }
-        50% { opacity: .85; }
+
+      @keyframes glow-drift {
+        from, to { transform: translate(0, 0); }
+        50% { transform: translate(-44px, 16px); }
       }
-      @keyframes pool {
-        0%,100% { opacity: .45; transform: translate(0,0); }
-        50% { opacity: .75; transform: translate(8px,-5px); }
+
+      @keyframes far-drift {
+        from, to { transform: translate(0, 0); }
+        50% { transform: translate(32px, 18px); }
       }
-      .drift1 { animation: drift 32s linear infinite; }
-      .drift2 { animation: drift 46s linear infinite; }
-      .drift3 { animation: drift 64s linear infinite; }
-      .lift { animation: lift 14s ease-in-out infinite; }
-      .breathe { animation: breathe 11s ease-in-out infinite; }
-      .pool { animation: pool 16s ease-in-out infinite; }
-      @media (prefers-reduced-motion: reduce) {
-        .drift1,.drift2,.drift3,.lift,.breathe,.pool { animation: none; }
+
+      @keyframes near-drift {
+        from, to { transform: translate(0, 0); }
+        50% { transform: translate(-26px, -15px); }
+      }
+
+      @keyframes reflection-drift {
+        from, to { transform: translateX(0); }
+        50% { transform: translateX(125px); }
+      }
+
+      :root:target {
+        --motion: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .glow { animation: var(--motion, glow-drift 32s ease-in-out -8s infinite); }
+        .far-fold { animation: var(--motion, far-drift 28s ease-in-out -5s infinite); }
+        .near-fold { animation: var(--motion, near-drift 23s ease-in-out -8s infinite); }
+        .reflection { animation: var(--motion, reflection-drift 21s ease-in-out -4s infinite); }
       }
     </style>
 
-    <linearGradient id="canvas" x1="425" y1="0" x2="425" y2="525" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FAF9F5"/>
-      <stop offset=".4" stop-color="#F5F4ED"/>
-      <stop offset=".75" stop-color="#EFECE3"/>
-      <stop offset="1" stop-color="#E8E6DC"/>
+    <linearGradient id="canvas" x1="155" y1="12" x2="682" y2="528" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--canvas-top)"/>
+      <stop offset=".56" stop-color="var(--canvas-middle)"/>
+      <stop offset="1" stop-color="var(--canvas-bottom)"/>
     </linearGradient>
-
-    <radialGradient id="warmPool" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(425 50) scale(340 200)">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/>
-      <stop offset=".55" stop-color="#EBDBBC" stop-opacity=".3"/>
-      <stop offset="1" stop-color="#F5F4ED" stop-opacity="0"/>
+    <radialGradient id="daylight">
+      <stop offset="0" stop-color="var(--light)" stop-opacity=".42"/>
+      <stop offset="1" stop-color="var(--light)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="clay-light">
+      <stop offset="0" stop-color="var(--clay)" stop-opacity=".6"/>
+      <stop offset=".56" stop-color="var(--clay)" stop-opacity=".22"/>
+      <stop offset="1" stop-color="var(--clay)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue-haze">
+      <stop offset="0" stop-color="var(--haze)" stop-opacity=".61"/>
+      <stop offset="1" stop-color="var(--haze)" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="clayGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 110) scale(300 210)">
-      <stop offset="0" stop-color="#D97757" stop-opacity=".32"/>
-      <stop offset=".55" stop-color="#C96442" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#D97757" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="kraftGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 400) scale(280 160)">
-      <stop offset="0" stop-color="#D4A27F" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#D4A27F" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="coralGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 190) scale(210 115)">
-      <stop offset="0" stop-color="#EBCECE" stop-opacity=".6"/>
-      <stop offset="1" stop-color="#EBCECE" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="oatGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 340) scale(230 130)">
-      <stop offset="0" stop-color="#E3DACC" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#E3DACC" stop-opacity="0"/>
-    </radialGradient>
-
-    <linearGradient id="wave1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".65"/>
-      <stop offset=".35" stop-color="#EBDBBC" stop-opacity=".32"/>
-      <stop offset="1" stop-color="#F5F4ED" stop-opacity="0"/>
+    <linearGradient id="far-color" x1="407" y1="139" x2="451" y2="428" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--far-fold)" stop-opacity=".72"/>
+      <stop offset=".38" stop-color="var(--far-fold)" stop-opacity=".48"/>
+      <stop offset="1" stop-color="var(--far-fold)" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="wave2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E3DACC" stop-opacity=".5"/>
-      <stop offset=".45" stop-color="#D4A27F" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#F5F4ED" stop-opacity="0"/>
+    <linearGradient id="near-color" x1="456" y1="242" x2="521" y2="562" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--near-fold)" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="var(--near-fold)" stop-opacity=".37"/>
+      <stop offset="1" stop-color="var(--near-fold)" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="wave3" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EBCECE" stop-opacity=".48"/>
-      <stop offset=".5" stop-color="#D97757" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#F5F4ED" stop-opacity="0"/>
+    <linearGradient id="fore-color" x1="481" y1="360" x2="506" y2="553" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--fore-fold)" stop-opacity=".05"/>
+      <stop offset="1" stop-color="var(--fore-fold)" stop-opacity=".6"/>
     </linearGradient>
-    <linearGradient id="wave4" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#D4A27F" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#E8E6DC" stop-opacity="0"/>
+    <linearGradient id="fold-light" x1="15" y1="0" x2="834" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--light)" stop-opacity="0"/>
+      <stop offset=".36" stop-color="var(--light)" stop-opacity=".42"/>
+      <stop offset=".66" stop-color="var(--light)" stop-opacity=".16"/>
+      <stop offset="1" stop-color="var(--light)" stop-opacity="0"/>
     </linearGradient>
 
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="20"/>
-    </filter>
-    <filter id="waveBlur" x="-3%" y="-12%" width="106%" height="124%">
-      <feGaussianBlur stdDeviation="3.2"/>
-    </filter>
-    <filter id="elev" x="-35%" y="-70%" width="170%" height="260%">
-      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#8C6656" flood-opacity=".08"/>
-      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#8C6656" flood-opacity=".14"/>
-    </filter>
+    <g id="landscape">
+      <rect width="850" height="525" fill="url(#canvas)"/>
+      <ellipse cx="174" cy="106" rx="417" ry="260" fill="url(#daylight)"/>
+      <ellipse class="glow" cx="720" cy="130" rx="395" ry="285" fill="url(#clay-light)"/>
+      <ellipse cx="143" cy="288" rx="343" ry="216" fill="url(#blue-haze)"/>
+      <path class="far-fold" d="M-95 211 C32 285 136 309 253 235 C365 164 430 153 529 192 C667 246 754 180 946 106 V604 H-95 Z"
+            fill="url(#far-color)" stroke="url(#fold-light)" stroke-width="1.2"/>
+      <path class="near-fold" d="M-96 404 C107 451 189 389 306 317 C430 241 499 258 597 279 C711 304 817 277 951 214 V604 H-96 Z"
+            fill="url(#near-color)" stroke="url(#fold-light)" stroke-width="1.35"/>
+      <path d="M-96 536 C78 552 142 498 245 452 C374 395 451 441 568 446 C715 453 812 388 947 352 V604 H-96 Z"
+            fill="url(#fore-color)"/>
+    </g>
 
     <clipPath id="frame">
       <rect width="850" height="525" rx="36"/>
     </clipPath>
+    <rect id="capsule" x="236" y="218" width="378" height="90" rx="45"/>
+    <clipPath id="capsule-clip">
+      <use href="#capsule"/>
+    </clipPath>
 
-    <linearGradient id="glassFill" x1="236" y1="218" x2="614" y2="308" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".48"/>
-      <stop offset=".48" stop-color="#FFFFFF" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".14"/>
+    <filter id="cast-shadow" x="-15%" y="-50%" width="130%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="contact-shadow" x="-5%" y="-15%" width="110%" height="130%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="frost" x="225" y="207" width="400" height="112" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+      <feColorMatrix type="saturate" values="1.12"/>
+    </filter>
+    <filter id="edge-softness">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+    <mask id="lensing-edge" x="228" y="210" width="394" height="106" maskUnits="userSpaceOnUse">
+      <use href="#capsule" fill="none" stroke="white" stroke-width="12" filter="url(#edge-softness)"/>
+    </mask>
+    <mask id="reflection-edge" x="234" y="216" width="382" height="94" maskUnits="userSpaceOnUse">
+      <rect x="237.4" y="219.4" width="375.2" height="87.2" rx="43.6" stroke="white" stroke-width="1.6"/>
+    </mask>
+
+    <linearGradient id="glass-surface" x1="350" y1="214" x2="374" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--light)" stop-opacity=".47"/>
+      <stop offset=".36" stop-color="var(--glass)" stop-opacity=".24"/>
+      <stop offset=".72" stop-color="var(--glass)" stop-opacity=".07"/>
+      <stop offset="1" stop-color="var(--light)" stop-opacity=".24"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="236" y1="218" x2="236" y2="270" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/>
-      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="glass-rim" x1="364" y1="212" x2="487" y2="315" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--light)" stop-opacity=".9"/>
+      <stop offset=".41" stop-color="var(--light)" stop-opacity=".28"/>
+      <stop offset=".72" stop-color="var(--edge)" stop-opacity=".26"/>
+      <stop offset="1" stop-color="var(--edge)" stop-opacity=".76"/>
     </linearGradient>
-    <linearGradient id="rim" x1="236" y1="218" x2="236" y2="308" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
-      <stop offset=".3" stop-color="#FFFFFF" stop-opacity=".2"/>
-      <stop offset=".72" stop-color="#FFFFFF" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#D97757" stop-opacity=".28"/>
+    <linearGradient id="inner-rim" x1="370" y1="223" x2="483" y2="309" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--light)" stop-opacity=".07"/>
+      <stop offset=".65" stop-color="var(--light)" stop-opacity=".08"/>
+      <stop offset="1" stop-color="var(--light)" stop-opacity=".68"/>
     </linearGradient>
-    <linearGradient id="border" x1="236" y1="218" x2="614" y2="308" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/>
-      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".4"/>
-      <stop offset="1" stop-color="#D97757" stop-opacity=".35"/>
+    <radialGradient id="specular-light">
+      <stop offset="0" stop-color="#fffaf5" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="var(--light)" stop-opacity=".72"/>
+      <stop offset="1" stop-color="var(--light)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame-rim" x1="170" y1="0" x2="548" y2="525" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--light)" stop-opacity=".36"/>
+      <stop offset="1" stop-color="var(--edge)" stop-opacity=".25"/>
     </linearGradient>
   </defs>
 
   <g clip-path="url(#frame)">
-    <rect width="850" height="525" fill="url(#canvas)"/>
-    <ellipse class="breathe" cx="425" cy="50" rx="340" ry="200" fill="url(#warmPool)"/>
-    <ellipse class="pool" cx="640" cy="110" rx="300" ry="210" fill="url(#clayGlow)"/>
-    <ellipse class="pool" cx="180" cy="400" rx="280" ry="160" fill="url(#kraftGlow)" style="animation-delay:5s"/>
+    <use href="#landscape"/>
+    <use href="#capsule" y="13" fill="var(--shadow)" opacity=".24" filter="url(#cast-shadow)"/>
+    <use href="#capsule" y="2.5" fill="var(--shadow)" opacity=".19" filter="url(#contact-shadow)"/>
 
-    <g filter="url(#soft)">
-      <ellipse class="pool" cx="150" cy="190" rx="210" ry="115" fill="url(#coralGlow)"/>
-      <ellipse class="pool" cx="720" cy="340" rx="230" ry="130" fill="url(#oatGlow)" style="animation-delay:3s"/>
-      <ellipse class="pool" cx="420" cy="270" rx="170" ry="85" fill="#FFFFFF" fill-opacity=".4" style="animation-delay:7s"/>
+    <g clip-path="url(#capsule-clip)">
+      <!-- Sample the same moving backdrop through the glass, with stronger refraction near the rim. -->
+      <g filter="url(#frost)">
+        <use href="#landscape" transform="translate(425 263) scale(1.07 1.15) translate(-425 -263)"/>
+      </g>
+      <g mask="url(#lensing-edge)">
+        <use href="#landscape" transform="translate(425 263) scale(1.18 1.3) translate(-425 -263)"/>
+      </g>
+      <use href="#capsule" fill="url(#glass-surface)"/>
     </g>
 
-    <g class="lift" filter="url(#waveBlur)">
-      <g class="drift1">
-        <path d="M-200 115 C-110 85 -20 145 70 115 S250 85 340 115 S520 145 610 115 S790 85 880 115 S1060 145 1150 115 V540 H-200 Z" fill="url(#wave1)"/>
-      </g>
-      <g class="drift2">
-        <path d="M-200 205 C-110 176 -20 234 70 205 S250 176 340 205 S520 234 610 205 S790 176 880 205 S1060 234 1150 205 V540 H-200 Z" fill="url(#wave2)"/>
-      </g>
-      <g class="drift3">
-        <path d="M-200 305 C-110 278 -20 332 70 305 S250 278 340 305 S520 332 610 305 S790 278 880 305 S1060 332 1150 305 V540 H-200 Z" fill="url(#wave3)"/>
-      </g>
-      <g class="drift2" style="animation-duration:72s">
-        <path d="M-200 400 C-110 378 -20 422 70 400 S250 378 340 400 S520 422 610 400 S790 378 880 400 S1060 422 1150 400 V540 H-200 Z" fill="url(#wave4)"/>
-      </g>
+    <rect x="236.6" y="218.6" width="376.8" height="88.8" rx="44.4" stroke="url(#glass-rim)" stroke-width="1.2"/>
+    <rect x="238" y="220" width="374" height="86" rx="43" stroke="url(#inner-rim)"/>
+    <g mask="url(#reflection-edge)">
+      <ellipse class="reflection" cx="322" cy="220" rx="114" ry="15" fill="url(#specular-light)"/>
     </g>
 
-    <g filter="url(#elev)">
-      <rect x="236" y="218" width="378" height="90" rx="45" fill="url(#glassFill)"/>
-      <rect x="236" y="218" width="378" height="90" rx="45" fill="url(#sheen)"/>
-      <rect x="236.5" y="218.5" width="377" height="89" rx="44.5" fill="none" stroke="url(#border)" stroke-width="1"/>
-      <rect x="237.5" y="219.5" width="375" height="87" rx="43.5" fill="none" stroke="url(#rim)" stroke-width="1.15" opacity=".75"/>
-    </g>
-
-    <text x="425" y="263"
-          text-anchor="middle"
-          dominant-baseline="middle"
-          font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
-          font-size="27"
-          font-weight="700"
-          letter-spacing="0.35"
-          fill="#141413"
-          fill-opacity=".9">hyuan.io</text>
+    <text x="425" y="263" text-anchor="middle" dominant-baseline="middle"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
+          font-size="30" font-weight="650" fill="var(--ink)">hyuan.io</text>
+    <rect x=".5" y=".5" width="849" height="524" rx="35.5" stroke="url(#frame-rim)"/>
   </g>
 </svg>
