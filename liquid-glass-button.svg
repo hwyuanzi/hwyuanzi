@@ -1,59 +1,56 @@
-<svg id="still" width="850" height="525" viewBox="0 0 850 525" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+<svg id="still" width="880" height="544" viewBox="0 0 880 544" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">hyuan.io</title>
+  <desc id="desc">A golden-ratio, bilaterally symmetrical warm-light kinetic sculpture with an optical macOS Liquid Glass portal to hyuan.io.</desc>
   <defs>
     <style>
-      svg {
-        --canvas-top: #fbf5eb;
-        --canvas-middle: #f1dfd2;
-        --canvas-bottom: #e4d2be;
-        --light: #fffdf7;
-        --clay: #d6876d;
-        --haze: #d5c4d3;
-        --far-fold: #fff5e6;
-        --near-fold: #edcbb5;
-        --fore-fold: #cfae98;
-        --glass: #fff4eb;
-        --edge: #ad7665;
-        --shadow: #765044;
-        --ink: #2d221e;
+      @keyframes core-breathe {
+        0%, 100% { transform: scale(0.975); opacity: .78; }
+        50% { transform: scale(1.065); opacity: 1; }
       }
-
-      @media (prefers-color-scheme: dark) {
-        svg {
-          --canvas-top: #262332;
-          --canvas-middle: #352830;
-          --canvas-bottom: #1c1924;
-          --light: #ffe6d4;
-          --clay: #b36852;
-          --haze: #777da4;
-          --far-fold: #956d72;
-          --near-fold: #936956;
-          --fore-fold: #1a1824;
-          --glass: #6e535b;
-          --edge: #b98c9b;
-          --shadow: #110d16;
-          --ink: #fff4ec;
-        }
+      @keyframes halo-pulse {
+        0%, 100% { transform: scale(0.99); opacity: .74; }
+        50% { transform: scale(1.028); opacity: .96; }
       }
-
-      @keyframes glow-drift {
-        from, to { transform: translate(0, 0); }
-        50% { transform: translate(-44px, 16px); }
+      @keyframes wave-a {
+        0%, 100% { transform: translateY(-3.6px) scaleX(1.016); }
+        50% { transform: translateY(3.6px) scaleX(0.986); }
       }
-
-      @keyframes far-drift {
-        from, to { transform: translate(0, 0); }
-        50% { transform: translate(32px, 18px); }
+      @keyframes wave-b {
+        0%, 100% { transform: translateY(3.4px) scaleX(0.988); }
+        50% { transform: translateY(-3.4px) scaleX(1.015); }
       }
-
-      @keyframes near-drift {
-        from, to { transform: translate(0, 0); }
-        50% { transform: translate(-26px, -15px); }
+      @keyframes wave-c {
+        0%, 100% { transform: translateY(-3px) scaleX(1.012); }
+        50% { transform: translateY(3px) scaleX(0.990); }
       }
-
-      @keyframes reflection-drift {
-        from, to { transform: translateX(0); }
-        50% { transform: translateX(125px); }
+      @keyframes harmonic-breathe {
+        0%, 100% { transform: scaleY(0.978); opacity: .82; }
+        50% { transform: scaleY(1.045); opacity: .98; }
+      }
+      @keyframes orbit-cw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes orbit-ccw {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes sheen-glide {
+        0%, 100% { transform: translateX(-82px); opacity: .60; }
+        25%, 75% { opacity: 1; }
+        50% { transform: translateX(82px); opacity: .60; }
+      }
+      @keyframes bead-float {
+        0%, 100% { transform: translateY(-2.2px); }
+        50% { transform: translateY(2.2px); }
+      }
+      @keyframes bead-shadow-breathe {
+        0%, 100% { transform: scale(0.94); opacity: .10; }
+        50% { transform: scale(1.05); opacity: .15; }
+      }
+      @keyframes caustic-shimmer {
+        0%, 100% { opacity: .64; transform: scaleX(0.97); }
+        50% { opacity: .94; transform: scaleX(1.05); }
       }
 
       :root:target {
@@ -61,147 +58,609 @@
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .glow { animation: var(--motion, glow-drift 32s ease-in-out -8s infinite); }
-        .far-fold { animation: var(--motion, far-drift 28s ease-in-out -5s infinite); }
-        .near-fold { animation: var(--motion, near-drift 23s ease-in-out -8s infinite); }
-        .reflection { animation: var(--motion, reflection-drift 21s ease-in-out -4s infinite); }
+        .core-breathe { animation: var(--motion, core-breathe 16s ease-in-out -4s infinite); }
+        .halo-pulse { animation: var(--motion, halo-pulse 20s ease-in-out -5s infinite); }
+        .wave-a { animation: var(--motion, wave-a 18s ease-in-out -4.5s infinite); }
+        .wave-b { animation: var(--motion, wave-b 22s ease-in-out -5.5s infinite); }
+        .wave-c { animation: var(--motion, wave-c 26s ease-in-out -6.5s infinite); }
+        .harmonic-breathe { animation: var(--motion, harmonic-breathe 15s ease-in-out -3.75s infinite); }
+        .orbit-cw { animation: var(--motion, orbit-cw 54s linear infinite); }
+        .orbit-ccw { animation: var(--motion, orbit-ccw 84s linear infinite); }
+        .sheen-glide { animation: var(--motion, sheen-glide 16s ease-in-out -4s infinite); }
+        .bead-float { animation: var(--motion, bead-float 10s ease-in-out -2.5s infinite); }
+        .bead-shadow-breathe { animation: var(--motion, bead-shadow-breathe 10s ease-in-out -2.5s infinite); }
+        .caustic-shimmer { animation: var(--motion, caustic-shimmer 14s ease-in-out -3.5s infinite); }
       }
     </style>
 
-    <linearGradient id="canvas" x1="155" y1="12" x2="682" y2="528" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--canvas-top)"/>
-      <stop offset=".56" stop-color="var(--canvas-middle)"/>
-      <stop offset="1" stop-color="var(--canvas-bottom)"/>
-    </linearGradient>
-    <radialGradient id="daylight">
-      <stop offset="0" stop-color="var(--light)" stop-opacity=".42"/>
-      <stop offset="1" stop-color="var(--light)" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="clay-light">
-      <stop offset="0" stop-color="var(--clay)" stop-opacity=".6"/>
-      <stop offset=".56" stop-color="var(--clay)" stop-opacity=".22"/>
-      <stop offset="1" stop-color="var(--clay)" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="blue-haze">
-      <stop offset="0" stop-color="var(--haze)" stop-opacity=".61"/>
-      <stop offset="1" stop-color="var(--haze)" stop-opacity="0"/>
-    </radialGradient>
-
-    <linearGradient id="far-color" x1="407" y1="139" x2="451" y2="428" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--far-fold)" stop-opacity=".72"/>
-      <stop offset=".38" stop-color="var(--far-fold)" stop-opacity=".48"/>
-      <stop offset="1" stop-color="var(--far-fold)" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="near-color" x1="456" y1="242" x2="521" y2="562" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--near-fold)" stop-opacity=".72"/>
-      <stop offset=".5" stop-color="var(--near-fold)" stop-opacity=".37"/>
-      <stop offset="1" stop-color="var(--near-fold)" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="fore-color" x1="481" y1="360" x2="506" y2="553" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--fore-fold)" stop-opacity=".05"/>
-      <stop offset="1" stop-color="var(--fore-fold)" stop-opacity=".6"/>
-    </linearGradient>
-    <linearGradient id="fold-light" x1="15" y1="0" x2="834" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--light)" stop-opacity="0"/>
-      <stop offset=".36" stop-color="var(--light)" stop-opacity=".42"/>
-      <stop offset=".66" stop-color="var(--light)" stop-opacity=".16"/>
-      <stop offset="1" stop-color="var(--light)" stop-opacity="0"/>
+    <!-- Symmetrical Luminous Alabaster, Champagne & Rose-Pearl Canvas -->
+    <linearGradient id="canvas-base" x1="440" y1="0" x2="440" y2="544" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAF7F0"/>
+      <stop offset=".35" stop-color="#F6F1E8"/>
+      <stop offset=".7" stop-color="#F1EBE0"/>
+      <stop offset="1" stop-color="#EBE4D9"/>
     </linearGradient>
 
-    <g id="landscape">
-      <rect width="850" height="525" fill="url(#canvas)"/>
-      <ellipse cx="174" cy="106" rx="417" ry="260" fill="url(#daylight)"/>
-      <ellipse class="glow" cx="720" cy="130" rx="395" ry="285" fill="url(#clay-light)"/>
-      <ellipse cx="143" cy="288" rx="343" ry="216" fill="url(#blue-haze)"/>
-      <path class="far-fold" d="M-95 211 C32 285 136 309 253 235 C365 164 430 153 529 192 C667 246 754 180 946 106 V604 H-95 Z"
-            fill="url(#far-color)" stroke="url(#fold-light)" stroke-width="1.2"/>
-      <path class="near-fold" d="M-96 404 C107 451 189 389 306 317 C430 241 499 258 597 279 C711 304 817 277 951 214 V604 H-96 Z"
-            fill="url(#near-color)" stroke="url(#fold-light)" stroke-width="1.35"/>
-      <path d="M-96 536 C78 552 142 498 245 452 C374 395 451 441 568 446 C715 453 812 388 947 352 V604 H-96 Z"
-            fill="url(#fore-color)"/>
-    </g>
+    <radialGradient id="zenith-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(440 28) scale(460 220)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".86"/>
+      <stop offset=".52" stop-color="#F5E7D2" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#F6F1E8" stop-opacity="0"/>
+    </radialGradient>
 
-    <clipPath id="frame">
-      <rect width="850" height="525" rx="36"/>
+    <!-- Perfectly Mirrored Warm Champagne-Apricot & Rose-Mist Blooms -->
+    <radialGradient id="apricot-bloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(296 212)">
+      <stop offset="0" stop-color="#DF9170" stop-opacity=".18"/>
+      <stop offset=".52" stop-color="#E7B99D" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#DF9170" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="blush-bloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(286 190)">
+      <stop offset="0" stop-color="#EECFD0" stop-opacity=".38"/>
+      <stop offset=".56" stop-color="#E8CBB8" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#EECFD0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="center-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(272 168)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".94"/>
+      <stop offset=".42" stop-color="#F6E6D1" stop-opacity=".42"/>
+      <stop offset=".76" stop-color="#E8C0A8" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#E8C0A8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="pearl-horizon" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(440 526) scale(438 158)">
+      <stop offset="0" stop-color="#F0ECF3" stop-opacity=".46"/>
+      <stop offset=".6" stop-color="#E7DFD5" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#ECE6DC" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Symmetrical Translucent Silk Strata Fills -->
+    <linearGradient id="silk-1" x1="440" y1="74" x2="440" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".76"/>
+      <stop offset=".38" stop-color="#F0E2CC" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#F8F4EC" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="silk-2" x1="440" y1="156" x2="440" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F3E8D9" stop-opacity=".56"/>
+      <stop offset=".45" stop-color="#E0BA9D" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#F2EDE3" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="silk-3" x1="440" y1="242" x2="440" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EFD3D1" stop-opacity=".42"/>
+      <stop offset=".46" stop-color="#DCA084" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ECE6DC" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="silk-4" x1="440" y1="336" x2="440" y2="544" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6D0BE" stop-opacity=".36"/>
+      <stop offset=".55" stop-color="#D9B194" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ECE6DC" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="silk-5" x1="440" y1="416" x2="440" y2="554" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".52"/>
+      <stop offset=".5" stop-color="#E9DED1" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ECE6DC" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Symmetrical Luminous Ridge & Harmonic Filament Strokes -->
+    <linearGradient id="crest-sheen" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#FFFFFF" stop-opacity=".46"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".88"/>
+      <stop offset=".8" stop-color="#FFFFFF" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="catchlight-arc" x1="288" y1="0" x2="592" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".16" stop-color="#FFFFFF" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".84" stop-color="#FFFFFF" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="filament-light" x1="0" y1="272" x2="880" y2="272" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D4A48A" stop-opacity="0"/>
+      <stop offset=".15" stop-color="#C9967B" stop-opacity=".28"/>
+      <stop offset=".32" stop-color="#FFFFFF" stop-opacity=".82"/>
+      <stop offset=".5" stop-color="#C6876A" stop-opacity=".46"/>
+      <stop offset=".68" stop-color="#FFFFFF" stop-opacity=".82"/>
+      <stop offset=".85" stop-color="#C9967B" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#D4A48A" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="filament-inner" x1="0" y1="272" x2="880" y2="272" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C79277" stop-opacity="0"/>
+      <stop offset=".16" stop-color="#C79277" stop-opacity=".36"/>
+      <stop offset=".34" stop-color="#CE8C6E" stop-opacity=".54"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".88"/>
+      <stop offset=".66" stop-color="#CE8C6E" stop-opacity=".54"/>
+      <stop offset=".84" stop-color="#C79277" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#C79277" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Architectural Optical Ring & Axis Gradients -->
+    <linearGradient id="ring-stroke" x1="440" y1="36" x2="440" y2="508" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".28" stop-color="#CE9E83" stop-opacity=".44"/>
+      <stop offset=".5" stop-color="#BF8368" stop-opacity=".54"/>
+      <stop offset=".72" stop-color="#CE9E83" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".88"/>
+    </linearGradient>
+
+    <linearGradient id="axis-h" x1="88" y1="272" x2="792" y2="272" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C7987E" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#C7987E" stop-opacity=".26"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".58"/>
+      <stop offset=".76" stop-color="#C7987E" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#C7987E" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="axis-v" x1="440" y1="54.5" x2="440" y2="489.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C7987E" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#C7987E" stop-opacity=".25"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".46"/>
+      <stop offset=".76" stop-color="#C7987E" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#C7987E" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="photon-glow">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".38" stop-color="#FFE9DA" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#DF9C7D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Optical Filters -->
+    <filter id="silk-soft" x="-6%" y="-18%" width="112%" height="136%">
+      <feGaussianBlur stdDeviation="2.8"/>
+    </filter>
+
+    <filter id="capsule-ambient-shadow" x="-20%" y="-60%" width="140%" height="230%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+
+    <filter id="capsule-contact-shadow" x="-8%" y="-25%" width="116%" height="160%">
+      <feGaussianBlur stdDeviation="3.4"/>
+    </filter>
+
+    <filter id="caustic-blur" x="-20%" y="-80%" width="140%" height="260%">
+      <feGaussianBlur stdDeviation="5.5"/>
+    </filter>
+
+    <!-- Crystal-Clear Optical macOS Liquid Glass Filters -->
+    <filter id="liquid-core" x="256" y="212" width="368" height="120" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.75"/>
+      <feColorMatrix type="saturate" values="1.15"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.04" intercept="0.022"/>
+        <feFuncG type="linear" slope="1.04" intercept="0.021"/>
+        <feFuncB type="linear" slope="1.04" intercept="0.020"/>
+      </feComponentTransfer>
+    </filter>
+
+    <filter id="liquid-meniscus" x="256" y="212" width="368" height="120" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0.5"/>
+      <feColorMatrix type="saturate" values="1.28"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.03" intercept="0.015"/>
+        <feFuncG type="linear" slope="1.03" intercept="0.015"/>
+        <feFuncB type="linear" slope="1.03" intercept="0.015"/>
+      </feComponentTransfer>
+    </filter>
+
+    <filter id="meniscus-feather">
+      <feGaussianBlur stdDeviation="2.0"/>
+    </filter>
+
+    <filter id="prism-soft">
+      <feGaussianBlur stdDeviation="1.25"/>
+    </filter>
+
+    <filter id="bead-shadow" x="-70%" y="-70%" width="240%" height="260%">
+      <feGaussianBlur stdDeviation="4.6"/>
+    </filter>
+
+    <!-- Golden-Ratio Shapes & Clips (880 : 544 : 336 = φ² : φ : 1) -->
+    <clipPath id="frame-clip">
+      <rect width="880" height="544" rx="36"/>
     </clipPath>
-    <rect id="capsule" x="236" y="218" width="378" height="90" rx="45"/>
+
+    <rect id="capsule" x="272" y="228" width="336" height="88" rx="44"/>
     <clipPath id="capsule-clip">
       <use href="#capsule"/>
     </clipPath>
 
-    <filter id="cast-shadow" x="-15%" y="-50%" width="130%" height="200%">
-      <feGaussianBlur stdDeviation="12"/>
-    </filter>
-    <filter id="contact-shadow" x="-5%" y="-15%" width="110%" height="130%">
-      <feGaussianBlur stdDeviation="2.4"/>
-    </filter>
-    <filter id="frost" x="225" y="207" width="400" height="112" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="2.6"/>
-      <feColorMatrix type="saturate" values="1.12"/>
-    </filter>
-    <filter id="edge-softness">
-      <feGaussianBlur stdDeviation="1.5"/>
-    </filter>
-    <mask id="lensing-edge" x="228" y="210" width="394" height="106" maskUnits="userSpaceOnUse">
-      <use href="#capsule" fill="none" stroke="white" stroke-width="12" filter="url(#edge-softness)"/>
-    </mask>
-    <mask id="reflection-edge" x="234" y="216" width="382" height="94" maskUnits="userSpaceOnUse">
-      <rect x="237.4" y="219.4" width="375.2" height="87.2" rx="43.6" stroke="white" stroke-width="1.6"/>
+    <!-- Curved Meniscus Perimeter Mask -->
+    <mask id="meniscus-mask" x="262" y="218" width="356" height="108" maskUnits="userSpaceOnUse">
+      <use href="#capsule" fill="none" stroke="white" stroke-width="16" filter="url(#meniscus-feather)"/>
     </mask>
 
-    <linearGradient id="glass-surface" x1="350" y1="214" x2="374" y2="310" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--light)" stop-opacity=".47"/>
-      <stop offset=".36" stop-color="var(--glass)" stop-opacity=".24"/>
-      <stop offset=".72" stop-color="var(--glass)" stop-opacity=".07"/>
-      <stop offset="1" stop-color="var(--light)" stop-opacity=".24"/>
+    <!-- Precision Rim Specular Mask for Gliding Liquid Highlight -->
+    <mask id="rim-sheen-mask" x="270" y="226" width="340" height="92" maskUnits="userSpaceOnUse">
+      <rect x="273.2" y="229.2" width="333.6" height="85.6" rx="42.8" fill="none" stroke="white" stroke-width="2.1"/>
+    </mask>
+
+    <!-- Satellite Liquid Glass Droplet Clips (Anchored on r = 236 = 146 × φ) -->
+    <circle id="bead-left" cx="204" cy="272" r="14"/>
+    <clipPath id="bead-left-clip"><use href="#bead-left"/></clipPath>
+    <circle id="bead-right" cx="676" cy="272" r="14"/>
+    <clipPath id="bead-right-clip"><use href="#bead-right"/></clipPath>
+
+    <!-- Liquid Glass Surface, Rim, Dispersion & Specular Gradients -->
+    <linearGradient id="glass-body-veil" x1="440" y1="228" x2="440" y2="316" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".64"/>
+      <stop offset=".22" stop-color="#FFFFFF" stop-opacity=".24"/>
+      <stop offset=".54" stop-color="#FFFDF9" stop-opacity=".10"/>
+      <stop offset=".84" stop-color="#FFFFFF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".54"/>
     </linearGradient>
-    <linearGradient id="glass-rim" x1="364" y1="212" x2="487" y2="315" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--light)" stop-opacity=".9"/>
-      <stop offset=".41" stop-color="var(--light)" stop-opacity=".28"/>
-      <stop offset=".72" stop-color="var(--edge)" stop-opacity=".26"/>
-      <stop offset="1" stop-color="var(--edge)" stop-opacity=".76"/>
-    </linearGradient>
-    <linearGradient id="inner-rim" x1="370" y1="223" x2="483" y2="309" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--light)" stop-opacity=".07"/>
-      <stop offset=".65" stop-color="var(--light)" stop-opacity=".08"/>
-      <stop offset="1" stop-color="var(--light)" stop-opacity=".68"/>
-    </linearGradient>
-    <radialGradient id="specular-light">
-      <stop offset="0" stop-color="#fffaf5" stop-opacity=".95"/>
-      <stop offset=".45" stop-color="var(--light)" stop-opacity=".72"/>
-      <stop offset="1" stop-color="var(--light)" stop-opacity="0"/>
+
+    <radialGradient id="top-dome-sheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(440 229) scale(146 23)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".84"/>
+      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="frame-rim" x1="170" y1="0" x2="548" y2="525" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--light)" stop-opacity=".36"/>
-      <stop offset="1" stop-color="var(--edge)" stop-opacity=".25"/>
+
+    <radialGradient id="bottom-internal-bounce" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(440 315) scale(134 15)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".78"/>
+      <stop offset=".52" stop-color="#FFF2E8" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Endcap Fresnel Specular Crescents -->
+    <radialGradient id="endcap-left-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(274 272) scale(23 42)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".66"/>
+      <stop offset=".52" stop-color="#F4F8FF" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="endcap-right-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(606 272) scale(23 42)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".66"/>
+      <stop offset=".52" stop-color="#F4F8FF" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Whisper-Delicate Optical Crystal Prismatic Dispersion -->
+    <linearGradient id="prism-warm" x1="440" y1="228" x2="440" y2="316" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE4CC" stop-opacity=".38"/>
+      <stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F5D3BA" stop-opacity=".34"/>
     </linearGradient>
+
+    <linearGradient id="prism-cool" x1="272" y1="272" x2="608" y2="272" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BCE3FF" stop-opacity=".56"/>
+      <stop offset=".16" stop-color="#E6DEFF" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#E6DEFF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#BCE3FF" stop-opacity=".56"/>
+    </linearGradient>
+
+    <!-- Crisp Tactile Double-Bevel Rim -->
+    <linearGradient id="glass-outer-contour" x1="440" y1="227" x2="440" y2="317" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B08C78" stop-opacity=".14"/>
+      <stop offset=".5" stop-color="#9A7562" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8A6452" stop-opacity=".28"/>
+    </linearGradient>
+
+    <linearGradient id="glass-outer-rim" x1="440" y1="227" x2="440" y2="317" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".28" stop-color="#FFFFFF" stop-opacity=".58"/>
+      <stop offset=".72" stop-color="#E2C4B2" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".94"/>
+    </linearGradient>
+
+    <linearGradient id="glass-inner-bevel" x1="440" y1="230" x2="440" y2="314" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".40"/>
+      <stop offset=".42" stop-color="#FFFFFF" stop-opacity=".06"/>
+      <stop offset=".78" stop-color="#FFFFFF" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".98"/>
+    </linearGradient>
+
+    <radialGradient id="gliding-specular">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".42" stop-color="#FFFDF9" stop-opacity=".80"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="caustic-pool" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(128 13)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".94"/>
+      <stop offset=".52" stop-color="#FFEFE2" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#FFEFE2" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bead-glass" cx="50%" cy="28%" r="72%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/>
+      <stop offset=".34" stop-color="#FFFFFF" stop-opacity=".24"/>
+      <stop offset=".76" stop-color="#E6C9B8" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".64"/>
+    </radialGradient>
+
+    <linearGradient id="bead-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".5" stop-color="#D2E8FF" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".88"/>
+    </linearGradient>
+
+    <linearGradient id="frame-stroke" x1="440" y1="0" x2="440" y2="544" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E2D2C4" stop-opacity=".56"/>
+      <stop offset=".5" stop-color="#D9C2B2" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#CEB6A6" stop-opacity=".52"/>
+    </linearGradient>
+
+    <!-- ================================================================== -->
+    <!-- REUSABLE AMBIENT SCENE (Rendered directly AND refracted in glass!) -->
+    <!-- ================================================================== -->
+    <g id="ambient-scene">
+      <rect width="880" height="544" fill="url(#canvas-base)"/>
+
+      <!-- Symmetrical Radiant Atmospheric Light Field -->
+      <rect width="880" height="544" fill="url(#zenith-light)"/>
+      <g transform="translate(180 160)"><circle r="296" fill="url(#apricot-bloom)"/></g>
+      <g transform="translate(700 160)"><circle r="296" fill="url(#apricot-bloom)"/></g>
+      <g transform="translate(205 394)"><circle r="286" fill="url(#blush-bloom)"/></g>
+      <g transform="translate(675 394)"><circle r="286" fill="url(#blush-bloom)"/></g>
+      <rect width="880" height="544" fill="url(#pearl-horizon)"/>
+
+      <!-- Breathing Champagne-Pearl Aura Behind the Liquid Glass (272 : 168 = φ) -->
+      <g transform="translate(440 272)">
+        <g class="core-breathe">
+          <ellipse rx="272" ry="168" fill="url(#center-aura)"/>
+        </g>
+      </g>
+
+      <!-- Mathematically Exact Bilaterally Symmetrical Standing Silk Waves (Axis x = 440) -->
+      <g filter="url(#silk-soft)">
+        <g transform="translate(440 272)">
+          <g class="wave-a">
+            <path transform="translate(-440 -272)"
+                  d="M-40 124 C40 124 120 96 200 96 C280 96 360 132 440 132 C520 132 600 96 680 96 C760 96 840 124 920 124 V560 H-40 Z"
+                  fill="url(#silk-1)"/>
+          </g>
+        </g>
+        <g transform="translate(440 272)">
+          <g class="wave-b">
+            <path transform="translate(-440 -272)"
+                  d="M-40 186 C40 186 120 218 200 218 C280 218 360 176 440 176 C520 176 600 218 680 218 C760 218 840 186 920 186 V560 H-40 Z"
+                  fill="url(#silk-2)"/>
+          </g>
+        </g>
+        <g transform="translate(440 272)">
+          <g class="wave-c">
+            <path transform="translate(-440 -272)"
+                  d="M-40 272 C40 272 120 244 200 244 C280 244 360 296 440 296 C520 296 600 244 680 244 C760 244 840 272 920 272 V560 H-40 Z"
+                  fill="url(#silk-3)"/>
+          </g>
+        </g>
+        <g transform="translate(440 272)">
+          <g class="wave-a" style="animation-delay: -11.5s">
+            <path transform="translate(-440 -272)"
+                  d="M-40 364 C40 364 120 394 200 394 C280 394 360 356 440 356 C520 356 600 394 680 394 C760 394 840 364 920 364 V560 H-40 Z"
+                  fill="url(#silk-4)"/>
+          </g>
+        </g>
+        <g transform="translate(440 272)">
+          <g class="wave-b" style="animation-delay: -14.5s">
+            <path transform="translate(-440 -272)"
+                  d="M-40 444 C40 444 120 426 200 426 C280 426 360 452 440 452 C520 452 600 426 680 426 C760 426 840 444 920 444 V560 H-40 Z"
+                  fill="url(#silk-5)"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Whisper-Crisp Sunlit Silk Crest Highlights -->
+      <g opacity=".62">
+        <g transform="translate(440 272)">
+          <g class="wave-b">
+            <path transform="translate(-440 -272)"
+                  d="M-40 186 C40 186 120 218 200 218 C280 218 360 176 440 176 C520 176 600 218 680 218 C760 218 840 186 920 186"
+                  stroke="url(#crest-sheen)" stroke-width="1.05"/>
+          </g>
+        </g>
+        <g transform="translate(440 272)">
+          <g class="wave-c">
+            <path transform="translate(-440 -272)"
+                  d="M-40 272 C40 272 120 244 200 244 C280 244 360 296 440 296 C520 296 600 244 680 244 C760 244 840 272 920 272"
+                  stroke="url(#crest-sheen)" stroke-width="1.2"/>
+          </g>
+        </g>
+        <g transform="translate(440 272)">
+          <g class="wave-a" style="animation-delay: -11.5s">
+            <path transform="translate(-440 -272)"
+                  d="M-40 364 C40 364 120 394 200 394 C280 394 360 356 440 356 C520 356 600 394 680 394 C760 394 840 364 920 364"
+                  stroke="url(#crest-sheen)" stroke-width=".95"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Symmetrical Harmonic Standing-Wave Filaments (Acoustic Resonance + Optical Refraction Lines) -->
+      <g transform="translate(440 272)">
+        <g class="harmonic-breathe">
+          <g transform="translate(-440 -272)">
+            <path d="M0.0 272.0 C9.2 270.4 36.7 266.6 55.0 262.7 C73.3 258.8 91.7 253.4 110.0 248.8 C128.3 244.1 146.7 239.9 165.0 234.9 C183.3 229.8 201.7 224.6 220.0 218.7 C238.3 212.9 256.7 207.4 275.0 199.7 C293.3 192.1 311.7 182.8 330.0 172.6 C348.3 162.4 366.7 146.9 385.0 138.3 C403.3 129.7 421.7 121.0 440.0 121.0 C458.3 121.0 476.7 129.7 495.0 138.3 C513.3 146.9 531.7 162.4 550.0 172.6 C568.3 182.8 586.7 192.1 605.0 199.7 C623.3 207.4 641.7 212.9 660.0 218.7 C678.3 224.6 696.7 229.8 715.0 234.9 C733.3 239.9 751.7 244.1 770.0 248.8 C788.3 253.4 806.7 258.8 825.0 262.7 C843.3 266.6 870.8 270.4 880.0 272.0"
+                  stroke="url(#filament-light)" stroke-width=".8" opacity=".46"/>
+            <path d="M0.0 272.0 C9.2 271.0 36.7 268.7 55.0 266.2 C73.3 263.6 91.7 259.9 110.0 256.7 C128.3 253.6 146.7 250.6 165.0 247.3 C183.3 243.9 201.7 240.7 220.0 236.8 C238.3 232.9 256.7 228.9 275.0 223.9 C293.3 218.8 311.7 212.6 330.0 206.6 C348.3 200.7 366.7 192.5 385.0 188.0 C403.3 183.4 421.7 179.3 440.0 179.3 C458.3 179.3 476.7 183.4 495.0 188.0 C513.3 192.5 531.7 200.7 550.0 206.6 C568.3 212.6 586.7 218.8 605.0 223.9 C623.3 228.9 641.7 232.9 660.0 236.8 C678.3 240.7 696.7 243.9 715.0 247.3 C733.3 250.6 751.7 253.6 770.0 256.7 C788.3 259.9 806.7 263.6 825.0 266.2 C843.3 268.7 870.8 271.0 880.0 272.0"
+                  stroke="url(#filament-light)" stroke-width=".9" opacity=".60"/>
+            <path d="M0.0 272.0 C9.2 271.5 36.7 270.4 55.0 269.1 C73.3 267.8 91.7 265.9 110.0 264.2 C128.3 262.6 146.7 260.9 165.0 259.2 C183.3 257.5 201.7 256.0 220.0 254.0 C238.3 252.0 256.7 249.7 275.0 247.1 C293.3 244.6 311.7 241.3 330.0 238.7 C348.3 236.0 366.7 232.8 385.0 231.0 C403.3 229.2 421.7 227.9 440.0 227.9 C458.3 227.9 476.7 229.2 495.0 231.0 C513.3 232.8 531.7 236.0 550.0 238.7 C568.3 241.3 586.7 244.6 605.0 247.1 C623.3 249.7 641.7 252.0 660.0 254.0 C678.3 256.0 696.7 257.5 715.0 259.2 C733.3 260.9 751.7 262.6 770.0 264.2 C788.3 265.9 806.7 267.8 825.0 269.1 C843.3 270.4 870.8 271.5 880.0 272.0"
+                  stroke="url(#filament-inner)" stroke-width="1.0" opacity=".74"/>
+            <path d="M0.0 272.0 C9.2 272.5 36.7 273.6 55.0 274.9 C73.3 276.2 91.7 278.1 110.0 279.8 C128.3 281.4 146.7 283.1 165.0 284.8 C183.3 286.5 201.7 288.0 220.0 290.0 C238.3 292.0 256.7 294.3 275.0 296.9 C293.3 299.4 311.7 302.7 330.0 305.3 C348.3 308.0 366.7 311.2 385.0 313.0 C403.3 314.8 421.7 316.1 440.0 316.1 C458.3 316.1 476.7 314.8 495.0 313.0 C513.3 311.2 531.7 308.0 550.0 305.3 C568.3 302.7 586.7 299.4 605.0 296.9 C623.3 294.3 641.7 292.0 660.0 290.0 C678.3 288.0 696.7 286.5 715.0 284.8 C733.3 283.1 751.7 281.4 770.0 279.8 C788.3 278.1 806.7 276.2 825.0 274.9 C843.3 273.6 870.8 272.5 880.0 272.0"
+                  stroke="url(#filament-inner)" stroke-width="1.0" opacity=".74"/>
+            <path d="M0.0 272.0 C9.2 273.0 36.7 275.3 55.0 277.8 C73.3 280.4 91.7 284.1 110.0 287.3 C128.3 290.4 146.7 293.4 165.0 296.7 C183.3 300.1 201.7 303.3 220.0 307.2 C238.3 311.1 256.7 315.1 275.0 320.1 C293.3 325.2 311.7 331.4 330.0 337.4 C348.3 343.3 366.7 351.5 385.0 356.0 C403.3 360.6 421.7 364.7 440.0 364.7 C458.3 364.7 476.7 360.6 495.0 356.0 C513.3 351.5 531.7 343.3 550.0 337.4 C568.3 331.4 586.7 325.2 605.0 320.1 C623.3 315.1 641.7 311.1 660.0 307.2 C678.3 303.3 696.7 300.1 715.0 296.7 C733.3 293.4 751.7 290.4 770.0 287.3 C788.3 284.1 806.7 280.4 825.0 277.8 C843.3 275.3 870.8 273.0 880.0 272.0"
+                  stroke="url(#filament-light)" stroke-width=".9" opacity=".60"/>
+            <path d="M0.0 272.0 C9.2 273.6 36.7 277.4 55.0 281.3 C73.3 285.2 91.7 290.6 110.0 295.2 C128.3 299.9 146.7 304.1 165.0 309.1 C183.3 314.2 201.7 319.4 220.0 325.3 C238.3 331.1 256.7 336.6 275.0 344.3 C293.3 351.9 311.7 361.2 330.0 371.4 C348.3 381.6 366.7 397.1 385.0 405.7 C403.3 414.3 421.7 423.0 440.0 423.0 C458.3 423.0 476.7 414.3 495.0 405.7 C513.3 397.1 531.7 381.6 550.0 371.4 C568.3 361.2 586.7 351.9 605.0 344.3 C623.3 336.6 641.7 331.1 660.0 325.3 C678.3 319.4 696.7 314.2 715.0 309.1 C733.3 304.1 751.7 299.9 770.0 295.2 C788.3 290.6 806.7 285.2 825.0 281.3 C843.3 277.4 870.8 273.6 880.0 272.0"
+                  stroke="url(#filament-light)" stroke-width=".8" opacity=".46"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Architectural Golden-Ratio Concentric Optical Aperture Rings (146 : 236 : 382 = 1 : φ : φ²) -->
+      <g opacity=".88">
+        <line x1="88" y1="272" x2="792" y2="272" stroke="url(#axis-h)" stroke-width=".75"/>
+        <line x1="440" y1="54.5" x2="440" y2="489.5" stroke="url(#axis-v)" stroke-width=".75"/>
+
+        <g transform="translate(440 272)">
+          <g class="halo-pulse">
+            <!-- Inner Aperture Ring (r = 146 — Intersects Capsule Meniscus for Live Optical Bending) -->
+            <circle r="146" stroke="url(#ring-stroke)" stroke-width="1.2" opacity=".95"/>
+            <!-- Secondary Micro-Optical Ring (r = 158 — Hugs the Curved Endcap Meniscus) -->
+            <circle r="158" stroke="url(#ring-stroke)" stroke-width=".65" opacity=".45"/>
+            <!-- Primary Orbital Ring (r = 236 = 146 × φ — Anchors the Two Crystal Droplets) -->
+            <circle r="236" stroke="url(#ring-stroke)" stroke-width=".9" opacity=".66"/>
+            <!-- Outer Cathedral Arc (r = 382 = 236 × φ) -->
+            <circle r="382" stroke="url(#ring-stroke)" stroke-width=".7" opacity=".32"/>
+          </g>
+
+          <!-- Delicate Cardinal Calibration Ticks -->
+          <line x1="0" y1="-153" x2="0" y2="-139" stroke="#BA7B5E" stroke-width=".95" opacity=".50"/>
+          <line x1="0" y1="139" x2="0" y2="153" stroke="#BA7B5E" stroke-width=".95" opacity=".50"/>
+          <line x1="-153" y1="0" x2="-139" y2="0" stroke="#BA7B5E" stroke-width=".95" opacity=".50"/>
+          <line x1="139" y1="0" x2="153" y2="0" stroke="#BA7B5E" stroke-width=".95" opacity=".50"/>
+
+          <!-- Paired Symmetrical Orbiting Photons (180° Opposed — Always Balanced!) -->
+          <g class="orbit-cw">
+            <circle cx="0" cy="-146" r="13" fill="url(#photon-glow)" opacity=".88"/>
+            <circle cx="0" cy="-146" r="2.1" fill="#FFFFFF"/>
+            <circle cx="0" cy="146" r="13" fill="url(#photon-glow)" opacity=".88"/>
+            <circle cx="0" cy="146" r="2.1" fill="#FFFFFF"/>
+          </g>
+
+          <g class="orbit-ccw">
+            <circle cx="236" cy="0" r="10" fill="url(#photon-glow)" opacity=".60"/>
+            <circle cx="236" cy="0" r="1.6" fill="#FFFFFF" opacity=".94"/>
+            <circle cx="-236" cy="0" r="10" fill="url(#photon-glow)" opacity=".60"/>
+            <circle cx="-236" cy="0" r="1.6" fill="#FFFFFF" opacity=".94"/>
+          </g>
+        </g>
+      </g>
+    </g>
   </defs>
 
-  <g clip-path="url(#frame)">
-    <use href="#landscape"/>
-    <use href="#capsule" y="13" fill="var(--shadow)" opacity=".24" filter="url(#cast-shadow)"/>
-    <use href="#capsule" y="2.5" fill="var(--shadow)" opacity=".19" filter="url(#contact-shadow)"/>
+  <!-- ================================================================== -->
+  <!-- MAIN EXHIBITION FRAME                                              -->
+  <!-- ================================================================== -->
+  <g clip-path="url(#frame-clip)">
+    <!-- 1. Live Luminous Symmetrical Environment -->
+    <use href="#ambient-scene"/>
 
+    <!-- 2. Twin Symmetrical Floating Liquid Glass Optical Droplets (Bilateral Symmetry) -->
+    <!-- Grounded shadows breathe subtly opposite droplet lift -->
+    <g transform="translate(204 282)">
+      <g class="bead-shadow-breathe">
+        <circle r="11" fill="#9A7460" filter="url(#bead-shadow)"/>
+      </g>
+      <ellipse cy="5.5" rx="7.8" ry="2.4" fill="#FFFFFF" opacity=".78" filter="url(#prism-soft)"/>
+    </g>
+    <g transform="translate(676 282)">
+      <g class="bead-shadow-breathe">
+        <circle r="11" fill="#9A7460" filter="url(#bead-shadow)"/>
+      </g>
+      <ellipse cy="5.5" rx="7.8" ry="2.4" fill="#FFFFFF" opacity=".78" filter="url(#prism-soft)"/>
+    </g>
+
+    <g class="bead-float">
+      <!-- Left Crystal Droplet -->
+      <g clip-path="url(#bead-left-clip)">
+        <use href="#ambient-scene" transform="translate(204 272) scale(1.44) translate(-204 -272)"/>
+        <use href="#bead-left" fill="url(#bead-glass)"/>
+      </g>
+      <circle cx="204" cy="272" r="14.2" stroke="#9A7562" stroke-width=".6" opacity=".18"/>
+      <circle cx="204" cy="272" r="13.5" stroke="url(#bead-rim)" stroke-width="1.05"/>
+      <ellipse cx="204" cy="264.2" rx="5.4" ry="2.2" fill="#FFFFFF" opacity=".92"/>
+      <ellipse cx="204" cy="280.2" rx="4.6" ry="1.4" fill="#FFFFFF" opacity=".60"/>
+
+      <!-- Right Crystal Droplet (Exact Mirror of Left) -->
+      <g clip-path="url(#bead-right-clip)">
+        <use href="#ambient-scene" transform="translate(676 272) scale(1.44) translate(-676 -272)"/>
+        <use href="#bead-right" fill="url(#bead-glass)"/>
+      </g>
+      <circle cx="676" cy="272" r="14.2" stroke="#9A7562" stroke-width=".6" opacity=".18"/>
+      <circle cx="676" cy="272" r="13.5" stroke="url(#bead-rim)" stroke-width="1.05"/>
+      <ellipse cx="676" cy="264.2" rx="5.4" ry="2.2" fill="#FFFFFF" opacity=".92"/>
+      <ellipse cx="676" cy="280.2" rx="4.6" ry="1.4" fill="#FFFFFF" opacity=".60"/>
+    </g>
+
+    <!-- 3. Hero macOS Liquid Glass Portal Shadow & Focused Caustic Light Pool -->
+    <use href="#capsule" y="16" fill="#906A57" opacity=".14" filter="url(#capsule-ambient-shadow)"/>
+    <use href="#capsule" y="4" fill="#7D5C4B" opacity=".10" filter="url(#capsule-contact-shadow)"/>
+    <g transform="translate(440 322)">
+      <g class="caustic-shimmer">
+        <ellipse cx="0" cy="0" rx="128" ry="13" fill="url(#caustic-pool)" filter="url(#caustic-blur)"/>
+      </g>
+    </g>
+
+    <!-- 4. Hero macOS Liquid Glass Optical Core (Crystal-Clear Lensing + Dispersion) -->
     <g clip-path="url(#capsule-clip)">
-      <!-- Sample the same moving backdrop through the glass, with stronger refraction near the rim. -->
-      <g filter="url(#frost)">
-        <use href="#landscape" transform="translate(425 263) scale(1.07 1.15) translate(-425 -263)"/>
+      <!-- Zone A: Luminous Crystal-Clear Refracted Interior -->
+      <g filter="url(#liquid-core)">
+        <use href="#ambient-scene" transform="translate(440 272) scale(1.06 1.14) translate(-440 -272)"/>
       </g>
-      <g mask="url(#lensing-edge)">
-        <use href="#landscape" transform="translate(425 263) scale(1.18 1.3) translate(-425 -263)"/>
+
+      <!-- Zone B: Strong Curved Meniscus Refraction Along the Glass Perimeter -->
+      <g mask="url(#meniscus-mask)" filter="url(#liquid-meniscus)">
+        <use href="#ambient-scene" transform="translate(440 272) scale(1.22 1.46) translate(-440 -272)"/>
       </g>
-      <use href="#capsule" fill="url(#glass-surface)"/>
+
+      <!-- Zone C: Whisper-Delicate Prismatic Spectral Edge Dispersion -->
+      <rect x="273.5" y="229.5" width="333" height="85" rx="42.5" stroke="url(#prism-warm)" stroke-width="2.1" filter="url(#prism-soft)"/>
+      <rect x="274.2" y="230.2" width="331.6" height="83.6" rx="41.8" stroke="url(#prism-cool)" stroke-width="2.3" filter="url(#prism-soft)"/>
+
+      <!-- Zone D: Curved Liquid Surface Veil, Endcap Fresnel & Internal Total Reflection -->
+      <use href="#capsule" fill="url(#glass-body-veil)"/>
+      <ellipse cx="440" cy="229" rx="146" ry="23" fill="url(#top-dome-sheen)"/>
+      <ellipse cx="440" cy="315" rx="134" ry="15" fill="url(#bottom-internal-bounce)"/>
+      <ellipse cx="274" cy="272" rx="23" ry="42" fill="url(#endcap-left-glow)"/>
+      <ellipse cx="606" cy="272" rx="23" ry="42" fill="url(#endcap-right-glow)"/>
     </g>
 
-    <rect x="236.6" y="218.6" width="376.8" height="88.8" rx="44.4" stroke="url(#glass-rim)" stroke-width="1.2"/>
-    <rect x="238" y="220" width="374" height="86" rx="43" stroke="url(#inner-rim)"/>
-    <g mask="url(#reflection-edge)">
-      <ellipse class="reflection" cx="322" cy="220" rx="114" ry="15" fill="url(#specular-light)"/>
+    <!-- 5. Crisp Optical Contour + Double-Bevel Tactile Glass Rim + Curved Fresnel Catchlights -->
+    <rect x="271.8" y="227.8" width="336.4" height="88.4" rx="44.2" stroke="url(#glass-outer-contour)" stroke-width=".75"/>
+    <rect x="272.6" y="228.6" width="334.8" height="86.8" rx="43.4" stroke="url(#glass-outer-rim)" stroke-width="1.3"/>
+    <rect x="274.3" y="230.3" width="331.4" height="83.4" rx="41.7" stroke="url(#glass-inner-bevel)" stroke-width="1.05"/>
+
+    <!-- Continuous Curved Top Fresnel Crown & Bottom Internal Caustic Arc -->
+    <path d="M293.8 235.6 A42.8 42.8 0 0 1 316 229.2 H564 A42.8 42.8 0 0 1 586.2 235.6"
+          stroke="url(#catchlight-arc)" stroke-width="1.3" stroke-linecap="round" opacity=".98"/>
+    <path d="M294.3 307.4 A41.7 41.7 0 0 0 316 313.7 H564 A41.7 41.7 0 0 0 585.7 307.4"
+          stroke="url(#catchlight-arc)" stroke-width="1.15" stroke-linecap="round" opacity=".84"/>
+
+    <!-- Gliding Liquid Specular Sheen Along the Curved Rim -->
+    <g mask="url(#rim-sheen-mask)">
+      <g transform="translate(440 229)">
+        <g class="sheen-glide">
+          <ellipse rx="108" ry="15" fill="url(#gliding-specular)"/>
+        </g>
+      </g>
+      <g transform="translate(440 315)">
+        <g class="sheen-glide" style="animation-direction: reverse; animation-delay: -12s">
+          <ellipse rx="86" ry="12" fill="url(#gliding-specular)" opacity=".74"/>
+        </g>
+      </g>
     </g>
 
-    <text x="425" y="263" text-anchor="middle" dominant-baseline="middle"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
-          font-size="30" font-weight="650" fill="var(--ink)">hyuan.io</text>
-    <rect x=".5" y=".5" width="849" height="524" rx="35.5" stroke="url(#frame-rim)"/>
+    <!-- 6. Crisp Etched-Glass Typography Inside the Portal (Optically Centered) -->
+    <g id="portal-label" transform="translate(440 272.2)">
+      <text x="-9.6" y="1" text-anchor="middle" dominant-baseline="central"
+            font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif"
+            font-size="27.5" font-weight="600" letter-spacing="0.35"
+            fill="#FFFFFF" opacity=".68">hyuan.io</text>
+      <text id="portal-text" x="-9.6" y="0" text-anchor="middle" dominant-baseline="central"
+            font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif"
+            font-size="27.5" font-weight="600" letter-spacing="0.35"
+            fill="#231C18" fill-opacity=".90">hyuan.io</text>
+
+      <!-- Precision Geometric Portal Arrow -->
+      <g id="portal-arrow" transform="translate(59.8 -0.4)">
+        <path d="M-4.1 4.1 L4.1 -4.1 M-2 -4.1 H4.1 V2"
+              stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".62" transform="translate(0 1)"/>
+        <path d="M-4.1 4.1 L4.1 -4.1 M-2 -4.1 H4.1 V2"
+              stroke="#2E2520" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".76"/>
+      </g>
+    </g>
+
+    <!-- 7. Crisp Architectural Outer Gallery Frame Bevel -->
+    <rect x=".5" y=".5" width="879" height="543" rx="35.5" stroke="url(#frame-stroke)" stroke-width="1"/>
+    <rect x="1.5" y="1.5" width="877" height="541" rx="34.5" stroke="#FFFFFF" stroke-width=".85" opacity=".58"/>
   </g>
 </svg>
